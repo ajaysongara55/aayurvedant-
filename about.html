@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ayurvedant - About Us</title>
+
+<style>
+
+/* =========================
+ROOT
+========================= */
+
+:root{
+  --gold:#c8a84b;
+  --dark:#0d1d16;
+  --green:#183326;
+  --cream:#f8f3e8;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:var(--cream);
+  font-family:'Cormorant Garamond',serif;
+  overflow-x:hidden;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1.2rem 4rem;
+  background:rgba(10,25,15,0.94);
+  backdrop-filter:blur(10px);
+}
+
+.nav-logo{
+  font-size:1.7rem;
+  color:var(--gold);
+  text-decoration:none;
+  font-weight:700;
+}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.nav-links{
+  display:flex;
+  gap:2rem;
+  list-style:none;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  font-size:15px;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:var(--gold);
+}
+
+/* =========================
+LANGUAGE BUTTON
+========================= */
+
+.lang-toggle{
+  position:fixed;
+  top:75px;
+  right:40px;
+  z-index:999;
+
+  display:flex;
+  align-items:center;
+  gap:6px;
+
+  padding:5px;
+
+  border-radius:50px;
+
+  background:rgba(13,29,22,0.9);
+
+  border:1px solid rgba(200,168,75,0.25);
+
+  backdrop-filter:blur(10px);
+}
+
+.lang-btn{
+
+  border:none;
+  padding:10px 22px;
+
+  border-radius:30px;
+
+  cursor:pointer;
+
+  background:transparent;
+
+  color:white;
+
+  font-weight:700;
+
+  transition:0.3s;
+}
+
+.lang-btn.active{
+
+  background:
+  linear-gradient(135deg,#c8a84b,#e7cf87);
+
+  color:#0d1d16;
+
+}
+
+.lang-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* =========================
+HERO
+========================= */
+
+.about-hero{
+  min-height:90vh;
+
+  background:
+  radial-gradient(circle at top,
+  rgba(200,168,75,0.15),
+  transparent 35%),
+  linear-gradient(135deg,#0c1712,#13271d);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  position:relative;
+
+  overflow:hidden;
+
+  padding:120px 20px;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+
+  background:
+  repeating-radial-gradient(
+  circle at center,
+  rgba(255,255,255,0.02),
+  rgba(255,255,255,0.02) 2px,
+  transparent 2px,
+  transparent 24px);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:850px;
+}
+
+.top-tag{
+  display:inline-block;
+
+  padding:12px 26px;
+
+  border:1px solid rgba(200,168,75,0.3);
+
+  color:var(--gold);
+
+  letter-spacing:2px;
+
+  margin-bottom:30px;
+
+  border-radius:50px;
+}
+
+.about-hero h1{
+  font-size:84px;
+  color:white;
+  line-height:1;
+}
+
+.about-hero h1 span{
+  display:block;
+  color:var(--gold);
+}
+
+.about-hero p{
+  margin-top:30px;
+  color:rgba(255,255,255,0.7);
+  line-height:1.9;
+  font-size:22px;
+}
+
+/* =========================
+ABOUT
+========================= */
+
+.about-section{
+  padding:120px 7%;
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  gap:70px;
+
+  align-items:center;
+}
+
+.image-box{
+  height:550px;
+
+  border-radius:35px;
+
+  background:
+  linear-gradient(135deg,#173326,#244534);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:180px;
+
+  color:white;
+
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+}
+
+.section-badge{
+  color:var(--gold);
+  letter-spacing:3px;
+  font-weight:700;
+}
+
+.about-content h2{
+  font-size:68px;
+  line-height:1.1;
+  color:var(--dark);
+  margin:20px 0 30px;
+}
+
+.about-content p{
+  color:#555;
+  line-height:1.9;
+  margin-bottom:22px;
+  font-size:18px;
+}
+
+.about-features{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  margin-top:35px;
+}
+
+.feature-card{
+  background:white;
+
+  padding:22px;
+
+  border-radius:18px;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+
+  font-weight:700;
+
+  color:var(--dark);
+}
+
+/* =========================
+STATS
+========================= */
+
+.stats-section{
+  padding:80px 7%;
+
+  background:var(--dark);
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+  gap:30px;
+}
+
+.stat-box{
+  text-align:center;
+  color:white;
+}
+
+.stat-box h3{
+  font-size:68px;
+  color:var(--gold);
+}
+
+.stat-box p{
+  margin-top:10px;
+  color:rgba(255,255,255,0.7);
+  font-size:18px;
+}
+
+/* =========================
+WHY SECTION
+========================= */
+
+.why-section{
+  padding:120px 7%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.section-title span{
+  color:var(--gold);
+  letter-spacing:3px;
+}
+
+.section-title h2{
+  font-size:62px;
+  color:var(--dark);
+  margin-top:15px;
+}
+
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.why-card{
+  background:white;
+  padding:45px 30px;
+  border-radius:28px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.06);
+  transition:0.4s;
+}
+
+.why-card:hover{
+  transform:translateY(-10px);
+}
+
+.why-icon{
+  width:90px;
+  height:90px;
+  margin:auto;
+
+  border-radius:50%;
+
+  background:
+  linear-gradient(135deg,#173326,#244534);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:42px;
+
+  color:white;
+
+  margin-bottom:25px;
+}
+
+.why-card h3{
+  font-size:32px;
+  color:var(--dark);
+  margin-bottom:15px;
+}
+
+.why-card p{
+  color:#555;
+  line-height:1.8;
+}
+
+/* =========================
+CTA
+========================= */
+
+.about-cta{
+  padding:120px 20px;
+
+  background:
+  linear-gradient(135deg,var(--gold),#e7cf87);
+
+  text-align:center;
+}
+
+.about-cta h2{
+  font-size:68px;
+  color:var(--dark);
+}
+
+.about-cta p{
+  margin:20px 0 35px;
+  color:#333;
+  font-size:22px;
+}
+
+/* PREMIUM BUTTON */
+
+.about-cta button{
+
+  position:relative;
+
+  overflow:hidden;
+
+  padding:18px 45px;
+
+  border:none;
+
+  background:
+  linear-gradient(135deg,#0d1d16,#173326);
+
+  border-radius:60px;
+
+  cursor:pointer;
+
+  transition:0.4s;
+
+  box-shadow:
+  0 15px 35px rgba(0,0,0,0.18);
+}
+
+.about-cta button a{
+
+  color:white;
+
+  text-decoration:none;
+
+  font-size:17px;
+
+  font-weight:700;
+
+  letter-spacing:1px;
+}
+
+.about-cta button:hover{
+
+  transform:translateY(-6px);
+
+  background:
+  linear-gradient(135deg,#173326,#244534);
+
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:1000px){
+
+  .about-section{
+    grid-template-columns:1fr;
+  }
+
+  .about-hero h1,
+  .about-content h2,
+  .section-title h2,
+  .about-cta h2{
+    font-size:48px;
+  }
+
+  .image-box{
+    height:420px;
+    font-size:130px;
+  }
+
+}
+
+@media(max-width:700px){
+
+  .nav{
+    padding:1rem 1.5rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .lang-toggle{
+    right:20px;
+    top:88px;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .about-features{
+    grid-template-columns:1fr;
+  }
+
+  .about-hero p{
+    font-size:18px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="nav">
+
+  <a class="nav-logo" href="#">
+    ☘ Ayurvedant
+  </a>
+
+  <div class="nav-right">
+
+    <ul class="nav-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="product.html">PRODUCTS</a></li>
+      <li><a href="blog.html">BLOG</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+
+  </div>
+
+</nav>
+
+<!-- LANGUAGE -->
+
+<div class="lang-toggle">
+
+  <button class="lang-btn active"
+  id="btn-hi"
+  onclick="setLang('hi')">
+    हिंदी
+  </button>
+
+  <button class="lang-btn"
+  id="btn-en"
+  onclick="setLang('en')">
+    English
+  </button>
+
+</div>
+
+<!-- HERO -->
+
+<section class="about-hero">
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+
+    <span class="top-tag" id="heroTag">
+      🌿 Ayurvedant के बारे में
+    </span>
+
+    <h1 id="heroTitle">
+      प्रकृति करती है उपचार,
+      <span id="heroTitle2">
+        आयुर्वेद रखता है ध्यान
+      </span>
+    </h1>
+
+    <p id="heroDesc">
+      Ayurvedant एक विश्वसनीय आयुर्वेदिक वेलनेस ब्रांड है।
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about-section">
+
+  <div class="about-image">
+
+    <div class="image-box">
+      🌿
+    </div>
+
+  </div>
+
+  <div class="about-content">
+
+    <span class="section-badge" id="who">
+      हम कौन हैं
+    </span>
+
+    <h2 id="aboutTitle">
+      बेहतर जीवन के लिए
+      <span id="aboutTitle2">
+        शुद्ध आयुर्वेद
+      </span>
+    </h2>
+
+    <p id="aboutDesc1"></p>
+
+    <p id="aboutDesc2"></p>
+
+    <div class="about-features">
+
+      <div class="feature-card" id="f1"></div>
+      <div class="feature-card" id="f2"></div>
+      <div class="feature-card" id="f3"></div>
+      <div class="feature-card" id="f4"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats-section">
+
+  <div class="stat-box">
+    <h3>10K+</h3>
+    <p id="stat1"></p>
+  </div>
+
+  <div class="stat-box">
+    <h3>50+</h3>
+    <p id="stat2"></p>
+  </div>
+
+  <div class="stat-box">
+    <h3>100%</h3>
+    <p id="stat3"></p>
+  </div>
+
+  <div class="stat-box">
+    <h3>24/7</h3>
+    <p id="stat4"></p>
+  </div>
+
+</section>
+
+<!-- WHY -->
+
+<section class="why-section">
+
+  <div class="section-title">
+
+    <span id="why"></span>
+
+    <h2 id="whyTitle"></h2>
+
+  </div>
+
+  <div class="why-grid">
+
+    <div class="why-card">
+
+      <div class="why-icon">🌿</div>
+
+      <h3 id="w1"></h3>
+
+      <p id="wd1"></p>
+
+    </div>
+
+    <div class="why-card">
+
+      <div class="why-icon">🧘</div>
+
+      <h3 id="w2"></h3>
+
+      <p id="wd2"></p>
+
+    </div>
+
+    <div class="why-card">
+
+      <div class="why-icon">🔬</div>
+
+      <h3 id="w3"></h3>
+
+      <p id="wd3"></p>
+
+    </div>
+
+    <div class="why-card">
+
+      <div class="why-icon">❤️</div>
+
+      <h3 id="w4"></h3>
+
+      <p id="wd4"></p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="about-cta">
+
+  <h2 id="ctaTitle"></h2>
+
+  <p id="ctaDesc"></p>
+
+  <button>
+    <a href="product.html" id="ctaBtn">
+      उत्पाद देखें
+    </a>
+  </button>
+
+</section>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const content = {
+
+hi: {
+
+heroTag:"🌿 Ayurvedant के बारे में",
+
+heroTitle:"प्रकृति करती है उपचार,",
+heroTitle2:"आयुर्वेद रखता है ध्यान",
+
+heroDesc:"Ayurvedant एक विश्वसनीय आयुर्वेदिक वेलनेस ब्रांड है जो प्राकृतिक जड़ी-बूटियों और प्राचीन आयुर्वेदिक ज्ञान के माध्यम से स्वस्थ जीवनशैली को बढ़ावा देता है।",
+
+who:"हम कौन हैं",
+
+aboutTitle:"बेहतर जीवन के लिए",
+aboutTitle2:"शुद्ध आयुर्वेद",
+
+aboutDesc1:"Ayurvedant का उद्देश्य लोगों तक सुरक्षित और प्राकृतिक आयुर्वेदिक उत्पाद पहुँचाना है।",
+
+aboutDesc2:"हमारे सभी उत्पाद ध्यानपूर्वक चुनी गई जड़ी-बूटियों और प्राकृतिक सामग्री से बनाए जाते हैं।",
+
+f1:"🌱 100% प्राकृतिक जड़ी-बूटियाँ",
+f2:"🧪 गुणवत्ता जाँचित उत्पाद",
+f3:"🚚 तेज़ डिलीवरी",
+f4:"💚 ग्राहकों का भरोसा",
+
+stat1:"खुश ग्राहक",
+stat2:"आयुर्वेदिक उत्पाद",
+stat3:"प्राकृतिक सामग्री",
+stat4:"ग्राहक सहायता",
+
+why:"हमारी विशेषताएँ",
+
+whyTitle:"लोग Ayurvedant पर भरोसा क्यों करते हैं",
+
+w1:"शुद्ध सामग्री",
+wd1:"सभी उत्पादों में उच्च गुणवत्ता वाली प्राकृतिक जड़ी-बूटियों का उपयोग।",
+
+w2:"स्वस्थ जीवनशैली",
+wd2:"शरीर और मन दोनों के लिए उपयोगी वेलनेस उत्पाद।",
+
+w3:"गुणवत्ता परीक्षण",
+wd3:"हर उत्पाद सुरक्षा और गुणवत्ता मानकों पर जाँचित।",
+
+w4:"ग्राहक संतुष्टि",
+wd4:"हजारों संतुष्ट ग्राहकों का विश्वास।",
+
+ctaTitle:"आज ही अपने प्राकृतिक स्वास्थ्य सफर की शुरुआत करें",
+
+ctaDesc:"Ayurvedant के साथ अपनाइए स्वस्थ और प्राकृतिक जीवनशैली।",
+
+ctaBtn:"उत्पाद देखें"
+
+},
+
+en: {
+
+heroTag:"🌿 About Ayurvedant",
+
+heroTitle:"Nature Heals,",
+heroTitle2:"Ayurveda Cares",
+
+heroDesc:"Ayurvedant is a trusted Ayurvedic wellness brand promoting healthy living through natural herbs and ancient wisdom.",
+
+who:"WHO WE ARE",
+
+aboutTitle:"Pure Ayurveda For",
+aboutTitle2:"Better Living",
+
+aboutDesc1:"Ayurvedant aims to provide safe and natural Ayurvedic products.",
+
+aboutDesc2:"All our products are made using carefully selected herbs and natural ingredients.",
+
+f1:"🌱 100% Natural Herbs",
+f2:"🧪 Tested Products",
+f3:"🚚 Fast Delivery",
+f4:"💚 Trusted By Customers",
+
+stat1:"Happy Customers",
+stat2:"Ayurvedic Products",
+stat3:"Natural Ingredients",
+stat4:"Customer Support",
+
+why:"WHY CHOOSE US",
+
+whyTitle:"Why People Trust Ayurvedant",
+
+w1:"Pure Ingredients",
+wd1:"We use only premium quality natural herbs.",
+
+w2:"Healthy Lifestyle",
+wd2:"Wellness products for both body and mind.",
+
+w3:"Quality Tested",
+wd3:"Every product is tested for safety and quality.",
+
+w4:"Customer Satisfaction",
+wd4:"Trusted by thousands of satisfied customers.",
+
+ctaTitle:"Begin Your Natural Wellness Journey",
+
+ctaDesc:"Adopt a healthy and natural lifestyle with Ayurvedant.",
+
+ctaBtn:"Explore Products"
+
+}
+
+};
+
+function setLang(lang){
+
+document.getElementById('btn-hi').classList.remove('active');
+document.getElementById('btn-en').classList.remove('active');
+
+document.getElementById(`btn-${lang}`).classList.add('active');
+
+const t = content[lang];
+
+for(const key in t){
+
+const el = document.getElementById(key);
+
+if(el){
+el.innerHTML = t[key];
+}
+
+}
+
+}
+
+setLang('hi');
+
+</script>
+
+</body>
+</html>
